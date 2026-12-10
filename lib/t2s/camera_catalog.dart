@@ -24,12 +24,9 @@ const List<KnownCamera> kKnownCameras = <KnownCamera>[
     CameraFamily.xtherm,
     revision: HardwareRevision.v2,
   ),
-  KnownCamera(
-    '1514:0001',
-    'InfiRay T2S+ V2',
-    CameraFamily.xtherm,
-    revision: HardwareRevision.v2,
-  ),
+  // This ID is used by T2S+ V2 units and, among others, by the HTI HT-301,
+  // which behaves like a V1 unit; let the noise check decide the revision.
+  KnownCamera('1514:0001', 'InfiRay T2S+ V2', CameraFamily.xtherm),
   KnownCamera(
     '3474:6002',
     'Xtherm II T2S+',
