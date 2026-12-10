@@ -44,6 +44,23 @@ KnownCamera? knownCamera(String usbId) {
   return null;
 }
 
+/// Display name for a device: the catalogue name, plus the USB product
+/// string when it adds information. Several cameras share one USB id (for
+/// example 1514:0001 is sold as an InfiRay T2S+ V2 and as the HTI HT-301),
+/// and only the product string tells them apart.
+String cameraLabel(
+  KnownCamera? known, {
+  required String fallback,
+  required String productName,
+}) {
+  final String base = known?.name ?? fallback;
+  final String product = productName.trim();
+  if (product.isEmpty || base.toLowerCase().contains(product.toLowerCase())) {
+    return base;
+  }
+  return '$base ($product)';
+}
+
 /// A video mode as offered by the camera (format name, size).
 class OfferedMode {
   const OfferedMode(this.formatName, this.width, this.height, this.index);
